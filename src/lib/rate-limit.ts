@@ -24,6 +24,11 @@ export const LIMITS = {
   aiCategoriseUser: { limit: 5, windowSeconds: 60 * 60 },
   // "Not recurring" and Restore (shared)
   recurringUser: { limit: 60, windowSeconds: 60 * 60 },
+  // Settings
+  updateProfileUser: { limit: 20, windowSeconds: 60 * 60 },
+  financialPrefsUser: { limit: 30, windowSeconds: 60 * 60 },
+  notificationPrefsUser: { limit: 60, windowSeconds: 60 * 60 },
+  deleteImportedDataUser: { limit: 5, windowSeconds: 60 * 60 },
 } as const;
 
 type RateLimitResult = {
