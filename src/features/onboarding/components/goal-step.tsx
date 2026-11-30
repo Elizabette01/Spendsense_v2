@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/form-field";
 
 import { saveGoal, type OnboardingActionState } from "../actions/onboarding";
-import { GOALS, type GoalValue } from "../goals";
+import { GOALS, type GoalValue } from "@/lib/financial-preferences/goals";
 import { PoundIcon } from "./icons";
 import { OnboardingCard, skipStyles } from "./onboarding-card";
 

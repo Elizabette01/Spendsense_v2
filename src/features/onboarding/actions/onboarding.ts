@@ -7,8 +7,8 @@ import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { LIMITS, rateLimit } from "@/lib/rate-limit";
 
-import type { GoalValue } from "../goals";
-import { goalSchema, monthlyIncomeSchema } from "../schemas";
+import type { GoalValue } from "@/lib/financial-preferences/goals";
+import { goalSchema, monthlyIncomeSchema } from "@/lib/financial-preferences/schemas";
 
 export type OnboardingActionState =
   | { status: "idle" }
