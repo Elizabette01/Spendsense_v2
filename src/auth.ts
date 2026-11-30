@@ -55,7 +55,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
       const dbUser = await db.user.findUnique({
         where: { id: token.sub },
-        select: { role: true, sessionVersion: true, deletionScheduledFor: true },
+        select: { role: true, sessionVersion: true, deletionScheduledFor: true, name: true },
       });
 
       if (!dbUser || dbUser.sessionVersion !== token.sessionVersion || dbUser.deletionScheduledFor) {
@@ -63,6 +63,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
 
       token.role = dbUser.role;
+      // Auth.js builds session.user.name from token.name, so a name changed in
+      // Settings shows everywhere on the next request, without signing out
+      token.name = dbUser.name;
       return token;
     }, 
   },
