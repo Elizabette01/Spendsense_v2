@@ -12,7 +12,7 @@ import { FormAlert } from "@/components/ui/form-alert";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { DELETION_GRACE_TEXT } from "./deletion-grace";
-import { PasswordInput } from "./password-input";
+import { PasswordInput } from "@/components/ui/password-input";
 
 /**
  * "Delete account" button plus its confirm dialog.

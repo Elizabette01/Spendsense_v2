@@ -7,7 +7,7 @@ import { FormField } from "@/components/ui/form-field";
 import { AuthCenteredCard } from "@/features/auth/components/auth-centered-card";
 import { BackToLogin } from "@/features/auth/components/back-to-login";
 import { FormSkeleton } from "@/features/auth/components/form-skeleton";
-import { PasswordInput } from "@/features/auth/components/password-input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { SubmitButton } from "@/features/auth/components/submit-button";
 
 export const metadata: Metadata = { title: "Choose a new password · SpendSense" };

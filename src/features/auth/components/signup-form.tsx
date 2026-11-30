@@ -11,7 +11,7 @@ import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
 import { AuthHeading } from "./auth-split-card";
 import { GoogleButton, OrDivider } from "./google-button";
-import { PasswordInput } from "./password-input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { SubmitButton } from "./submit-button";
 
 const initialState: RegisterState = { status: "idle" };
