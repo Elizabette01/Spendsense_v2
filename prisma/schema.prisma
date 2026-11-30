@@ -138,18 +138,19 @@ model User {
   sessionVersion       Int       @default(0) @map("session_version")
   deletionScheduledFor DateTime? @map("deletion_scheduled_for")
 
-  accounts            Account[]
-  categories          Category[]
-  statements          Statement[]
-  transactions        Transaction[]
-  subscription        Subscription?
-  activityEvents      ActivityEvent[]
-  auditLogsAsAdmin    AuditLog[]           @relation("AuditAdmin")
-  auditLogsAsTarget   AuditLog[]           @relation("AuditTarget")
-  authTokens          AuthToken[]
-  merchantRules       MerchantRule[]
-  onboarding          Onboarding?
-  recurringDismissals RecurringDismissal[]
+  accounts               Account[]
+  categories             Category[]
+  statements             Statement[]
+  transactions           Transaction[]
+  subscription           Subscription?
+  activityEvents         ActivityEvent[]
+  auditLogsAsAdmin       AuditLog[]              @relation("AuditAdmin")
+  auditLogsAsTarget      AuditLog[]              @relation("AuditTarget")
+  authTokens             AuthToken[]
+  merchantRules          MerchantRule[]
+  onboarding             Onboarding?
+  recurringDismissals    RecurringDismissal[]
+  notificationPreference NotificationPreference?
 
   @@index([deletionScheduledFor])
   @@map("users")
@@ -393,4 +394,21 @@ model RateLimit {
 
   @@index([resetAt])
   @@map("rate_limits")
+}
+
+// Which emails the user wants. No row until they first save: reads fall back
+// to "all off". Nothing is sent yet; these are stored for later.
+model NotificationPreference {
+  id                    String  @id @default(cuid())
+  userId                String  @unique @map("user_id")
+  monthlyUploadReminder Boolean @default(false) @map("monthly_upload_reminder")
+  spendingSpikeAlerts   Boolean @default(false) @map("spending_spike_alerts")
+  monthlySummary        Boolean @default(false) @map("monthly_summary")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
 }
