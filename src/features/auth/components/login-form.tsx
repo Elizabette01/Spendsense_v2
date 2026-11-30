@@ -6,7 +6,7 @@ import { signInWithPassword, type SignInState } from "../actions/sign-in";
 import { FormAlert } from "@/components/ui/form-alert";
 import { FormField } from "@/components/ui/form-field";
 import { Input } from "@/components/ui/input";
-import { PasswordInput } from "./password-input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { SendNewLinkLink } from "./send-new-link-link";
 import { SubmitButton } from "./submit-button";
 

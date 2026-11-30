@@ -5,7 +5,7 @@ import { changePassword, type ChangePasswordState } from "../actions/change-pass
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@/lib/password-rules";
 import { FormAlert } from "@/components/ui/form-alert";
 import { FormField } from "@/components/ui/form-field";
-import { PasswordInput } from "./password-input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { SubmitButton } from "./submit-button";
 
 const initialState: ChangePasswordState = { status: "idle" };
