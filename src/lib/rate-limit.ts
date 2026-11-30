@@ -19,6 +19,7 @@ export const LIMITS = {
   importStatementUser: { limit: 10, windowSeconds: 60 * 60 },
   deleteStatementUser: { limit: 20, windowSeconds: 60 * 60 },
   recategoriseUser: { limit: 120, windowSeconds: 60 * 60 },
+  onboardingUser: { limit: 30, windowSeconds: 60 * 60 },
   // Each run can send up to 300 merchants to the AI: kept low to cap cost
   aiCategoriseUser: { limit: 5, windowSeconds: 60 * 60 },
   // "Not recurring" and Restore (shared)
